@@ -25,3 +25,5 @@ class ContactForm(forms.ModelForm):
                 "rows": 7,
             }),
         }    
+
+    
