@@ -1,15 +1,21 @@
 from django import forms
 from .models import ContactMessage
 
+
 class ContactForm(forms.ModelForm):
     class Meta:
         model = ContactMessage
-        fields = ["name", "email", "subject", "message"]
+        fields = [
+            "name",
+            "email",
+            "subject",
+            "message",
+        ]
 
         widgets = {
             "name": forms.TextInput(attrs={
                 "class": "form-control",
-                "placeholder": "Your name",
+                "placeholder": "Your Name",
             }),
             "email": forms.EmailInput(attrs={
                 "class": "form-control",
@@ -21,9 +27,17 @@ class ContactForm(forms.ModelForm):
             }),
             "message": forms.Textarea(attrs={
                 "class": "form-control",
-                "placeholder": "message",
+                "placeholder": "Your Message",
                 "rows": 7,
             }),
-        }    
+        }
 
-    
+    def clean_name(self):
+        name = self.cleaned_data["name"].strip()
+
+        if len(name) < 2:
+            raise forms.ValidationError(
+                "Name must contain at least 2 characters."
+            )
+
+        return name

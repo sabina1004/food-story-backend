@@ -40,7 +40,10 @@ INSTALLED_APPS = [
     'story',
     'core',
     'contact',
+    'user',
 ]
+
+AUTH_USER_MODEL = "user.User"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -128,8 +131,13 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
+# Email Configuration
+
 MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
+    "default": {
+        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+    }
 }
+
+DEFAULT_FROM_EMAIL = "suleymanovasebine123@gmail.com"
+CONTACT_EMAIL = "suleymanovasebine123@gmail.com"
