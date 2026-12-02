@@ -1,6 +1,6 @@
 from django.urls import path
-from . import views
-
+from .views import ContactCreateView
 urlpatterns = [
-    path("", views.contact, name="contact"),
+    #path("", views.contact, name="contact"),
+    path("", ContactCreateView.as_view(), name="contact"),
 ]
