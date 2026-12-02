@@ -37,11 +37,21 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'story',
     'core',
     'contact',
     'user',
+    'rest_framework',
+    'story',
+    
+
+    "rest_framework.views",
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',
+    ],
+}
 
 AUTH_USER_MODEL = "user.User"
 
