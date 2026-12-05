@@ -42,3 +42,4 @@ class RegisterView(CreateView):
     template_name='register.html'
     form_class=RegisterationForm
     success_url= reverse_lazy('login')
+

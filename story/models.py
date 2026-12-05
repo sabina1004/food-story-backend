@@ -23,7 +23,7 @@ class Tag(models.Model):
 
 class Story(models.Model):
     image = models.ImageField(upload_to='stories')
-    publish_date = models.DateField(auto_now_add=True)
+    publish_date = models.DateField(auto_now_add=True, null=True)
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='stories', null=True, blank=True)
