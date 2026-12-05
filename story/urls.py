@@ -10,6 +10,7 @@ from .views import (
     delete_story,
 )
 
+
 urlpatterns = [
     #path('stories/', stories, name='stories'),
     path('stories/', StoryListView.as_view(), name='stories'),

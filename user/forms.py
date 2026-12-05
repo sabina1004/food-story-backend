@@ -1,8 +1,9 @@
 from django import forms
-
-
-class LoginForm(forms.Form):
-    username = forms.CharField(
+from django.contrib.auth.forms import (AuthenticationForm, UsernameField, UserCreationForm)
+from django.contrib.auth import get_user_model
+User = get_user_model()
+class LoginForm(AuthenticationForm):
+    username = UsernameField(
         max_length=150,
         widget=forms.TextInput(attrs={
             "class": "form-control",
@@ -19,4 +20,51 @@ class LoginForm(forms.Form):
         }),
     )
 
-    
+class RegisterationForm(UserCreationForm):
+    password1 = forms.CharField(
+        widget=forms.PasswordInput(
+            attrs={
+                'class' : ' form-control',
+                'placeholder' : ("Your password"),
+            }
+        ),
+        label=("Password")
+    )
+    password2 = forms.CharField(
+        widget=forms.PasswordInput(
+            attrs={
+                'class' : ' form-control',
+                'placeholder' : ("Confirm password"),
+            }
+        ),
+        label=("Confirm Password")
+    )
+    class Meta:
+        model = User
+        fields = ["first_name", "username", "email", "username", "password1", "password2"]
+        widgets = {
+            'first_name' : forms.TextInput(
+                attrs={
+                    'class' : ' form-control',
+                    'placeholder' : ("Enter your first name"),
+                }
+            ),
+            'last_name' : forms.TextInput(
+                attrs={
+                    'class' : ' form-control',
+                    'placeholder' : ("Enter your last name"),
+                }
+            ),
+            'username' : forms.TextInput(
+                attrs={
+                    'class' : ' form-control',
+                    'placeholder' : ("Enter your username"),
+                }
+            ),
+            'email' : forms.EmailInput(
+                attrs={
+                    'class' : ' form-control',
+                    'placeholder' : ("Enter your email"),
+                }
+            ),
+        }
